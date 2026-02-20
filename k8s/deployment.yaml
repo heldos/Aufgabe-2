@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: poker-api
+  labels:
+    app: poker-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: poker-api
+  template:
+    metadata:
+      labels:
+        app: poker-api
+    spec:
+      containers:
+        - name: poker-api
+          image: europe-west1-docker.pkg.dev/aufgabe-2-488019/poker/poker-api:v1
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
